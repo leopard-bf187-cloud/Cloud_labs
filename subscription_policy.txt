@@ -1,0 +1,5 @@
+{
+    "responsePayload": {
+        "event_type": ["reminder.triggered"]
+    }
+}

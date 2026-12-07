@@ -1,0 +1,14 @@
+{
+    "event_id": "lab7-test-001",
+    "event_type": "entry.created",
+    "user_id": 1,
+    "entry_id": 1
+}
+
+
+{
+    "event_id": "lab7-test-mailer-001",
+    "event_type": "entry.created",
+    "user_id": 1,
+    "entry_id": 1
+}

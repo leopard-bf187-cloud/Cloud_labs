@@ -1,0 +1,49 @@
+psql "host=db.timecapsule.internal port=5432 dbname=mooddiary user=mooddiary sslmode=require"
+
+
+```sql
+CREATE TABLE IF NOT EXISTS notifications (
+    id BIGSERIAL PRIMARY KEY,
+    event_id VARCHAR(128) NOT NULL UNIQUE,
+    event_type VARCHAR(64) NOT NULL,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    message TEXT NOT NULL,
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_notifications_user_created
+ON notifications (user_id, created_at DESC);
+```
+
+\d notifications
+
+SELECT id, username FROM users;
+
+SELECT * FROM notifications;
+
+SELECT event_id, COUNT(*)
+FROM notifications
+WHERE event_id = 'lab7-test-mailer-001'
+GROUP BY event_id;
+
+
+------------
+
+
+git fetch origin
+git switch feat/cloud-lab7-background-jobs
+php migrate.php
+
+
+NOTIFICATION_MODE=sync
+MAIL_DELAY_SECONDS=3
+
+
+NOTIFICATION_MODE=sns
+MAIL_DELAY_SECONDS=3
+SNS_TOPIC_ARN=arn:aws:sns:eu-central-1:ACCOUNT_ID:mood-diary-dev-events
+
+
+git pull origin feat/cloud-lab7-background-jobs
+php migrate.php
